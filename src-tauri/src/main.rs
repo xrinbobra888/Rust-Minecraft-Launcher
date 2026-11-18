@@ -4,6 +4,7 @@ fn main() {
     app_lib::run();
 }
 
+
 #[tauri::command]
 fn launch_minecraft(username: String, ram_gb: u32, version: String) -> Result<String, String> {
     
