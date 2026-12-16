@@ -1,3 +1,4 @@
+guys expect bugs and thers pizdec in this launcher pls give me a star and i spend on this update like 300hrs and now 4:50 am on clock and i posting this sheet, i used ai minimum (library used and other stupid sheet guys so don`t fuck me guys(and bully too))
 # Void Launcher
 
 A native Minecraft launcher written in Rust (egui UI in `src-tauri/`).
