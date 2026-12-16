@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Minecraft Launcher</title>
+    <style>
+        :root {
+            --accent-color: #00b37e;
+            --accent-hover: #00875f;
+            --button-custom-bg: #202024;
+            --button-custom-hover: #29292e;
+            --bg-color: #121214;
+            --sidebar-color: #1a1a1e;
+            --input-bg: #202024;
+            --border-color: #29292e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: #e1e1e6;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: var(--sidebar-color);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            border-right: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: #a8a8b3;
+            padding: 12px 15px;
+            text-align: left;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--button-custom-bg);
+            color: #fff;
+        }
+
+        .content {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            background: rgba(18, 18, 20, 0.85);
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .tab-content {
+            display: none;
+            height: 100%;
+        }
+
+        .tab-content.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .settings-subnav {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .sub-btn {
+            background: transparent;
+            border: none;
+            color: #a8a8b3;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .sub-btn:hover, .sub-btn.active {
+            background-color: var(--button-custom-bg);
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .settings-section {
+            display: none;
+        }
+
+        .settings-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            max-width: 450px;
+        }
+
+        label {
+            display: block;
+            font-size: 14px;
+            color: #c4c4cc;
+            margin-bottom: 8px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .color-picker-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: 1px solid #2a2e39;
+            border-radius: 8px;
+            width: 46px;
+            height: 44px;
+            padding: 4px;
+            background-color: #0b0c10;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        input[type="color"]:hover {
+            border-color: var(--accent-color);
+        }
+
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        input[type="color"]::-webkit-color-swatch {
+            border: 1px solid #1f222d;
+            border-radius: 5px;
+        }
+
+        .range-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        input[type="range"] {
+            accent-color: var(--accent-color);
+            cursor: pointer;
+            padding: 0;
+            flex: 1;
+        }
+
+        .range-value {
+            font-size: 14px;
+            color: var(--accent-color);
+            min-width: 30px;
+        }
+
+        .play-section {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        /* Knopka PLAY ne zminyuyet'sya */
+        .btn-play {
+            background-color: var(--accent-hover);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-play:hover {
+            background-color: var(--accent-color);
+        }
+
+        .btn-play:disabled {
+            background-color: #29292e;
+            color: #666;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Minimalystychna knopka Save Settings */
+        .btn-save {
+            background-color: var(--button-custom-bg);
+            color: #e1e1e6;
+            border: 1px solid var(--border-color);
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin-top: 15px;
+            width: fit-content;
+            align-self: flex-start;
+        }
+
+        .btn-save:hover {
+            background-color: var(--button-custom-hover);
+            border-color: var(--accent-color);
+            color: #fff;
+        }
+
+        .btn-open-folder {
+            position: absolute;
+            bottom: 25px;
+            right: 25px;
+            background-color: var(--button-custom-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-open-folder:hover {
+            border-color: var(--accent-color);
+            background-color: var(--button-custom-hover);
+            transform: scale(1.05);
+        }
+
+        .btn-open-folder svg {
+            width: 22px;
+            height: 22px;
+            fill: var(--accent-color);
+        }
+
+        .progress-wrapper {
+            margin-top: 15px;
+            width: 100%;
+            max-width: 500px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .progress-wrapper.visible {
+            opacity: 1;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background-color: #202024;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--accent-color);
+            transition: width 0.2s ease;
+        }
+
+        .progress-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #c4c4cc;
+            margin-top: 6px;
+        }
+
+        #progressText {
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        #progressPercent {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>MC Launcher</h2>
+        <button class="nav-btn active" onclick="switchTab('play', event)">Home</button>
+        <button class="nav-btn" onclick="switchTab('settings', event)">Settings</button>
+    </div>
+
+    <div class="content">
+        <div id="tab-play" class="tab-content active">
+            <h1>Play Minecraft</h1>
+            <div class="form-group">
+                <label>Selected Version:</label>
+                <select id="main-version">
+                    <option value="1.21.1">Loading versions...</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Mod Loader:</label>
+                <select id="main-loader">
+                    <option value="vanilla">Vanilla</option>
+                    <option value="fabric">Fabric</option>
+                    <option value="quilt">Quilt</option>
+                    <option value="forge">Forge</option>
+                    <option value="neoforge">NeoForge</option>
+                    <option value="liteloader">LiteLoader</option>
+                    <option value="optifine">OptiFine</option>
+                    <option value="forgeoptifine">Forge + OptiFine</option>
+                </select>
+            </div>
+            
+            <div class="play-section">
+                <button id="playBtn" class="btn-play" onclick="launchGame()">PLAY</button>
+                
+                <div id="progressWrapper" class="progress-wrapper">
+                    <div class="progress-bar-container">
+                        <div id="progressBar" class="progress-bar-fill"></div>
+                    </div>
+                    <div class="progress-details">
+                        <span id="progressText">Initializing...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-settings" class="tab-content">
+            <h1>Launcher Settings</h1>
+            
+            <div class="settings-subnav">
+                <button class="sub-btn active" onclick="switchSettingsSection('general', event)">General</button>
+                <button class="sub-btn" onclick="switchSettingsSection('performance', event)">Performance</button>
+                <button class="sub-btn" onclick="switchSettingsSection('appearance', event)">Appearance</button>
+            </div>
+
+            <!-- General -->
+            <div id="sec-general" class="settings-section active">
+                <div class="form-group">
+                    <label>Player Username:</label>
+                    <input type="text" id="username" placeholder="Player">
+                </div>
+
+                <div class="form-group">
+                    <label>Java Executable Path:</label>
+                    <input type="text" id="java-path" placeholder="java">
+                </div>
+            </div>
+
+            <!-- Performance -->
+            <div id="sec-performance" class="settings-section">
+                <div class="form-group">
+                    <label>Allocated RAM (in MB):</label>
+                    <div class="range-container">
+                        <input type="range" id="ramRange" min="1024" max="16384" step="512" value="4096" oninput="syncRamInput('range', this.value)">
+                        <input type="number" id="ramNumber" min="512" max="65536" step="512" value="4096" style="width: 110px;" oninput="syncRamInput('number', this.value)">
+                        <span class="range-value">MB</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Garbage Collector (GC):</label>
+                    <select id="gcType">
+                        <option value="G1GC">G1GC (Default / Recommended)</option>
+                        <option value="ZGC">ZGC (Low Latency)</option>
+                        <option value="Parallel">Parallel GC</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Appearance -->
+            <div id="sec-appearance" class="settings-section">
+                <div class="form-group">
+                    <label>Custom Font Color</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="accentPicker" value="#00b37e" oninput="syncColorInput('picker', this.value)">
+                        <input type="text" id="accentHex" value="#00b37e" placeholder="#00b37e" style="width: 130px;" oninput="syncColorInput('hex', this.value)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Custom Buttons Color:</label>
+                    <div class="color-picker-container">
+                        <input type="color" id="buttonPicker" value="#202024" oninput="syncButtonColor('picker', this.value)">
+                        <input type="text" id="buttonHex" value="#202024" placeholder="#202024" style="width: 130px;" oninput="syncButtonColor('hex', this.value)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Background Image (in URL):</label>
+                    <input type="text" id="bgImage" placeholder="https://example.com/image.jpg" oninput="applyTheme()">
+                </div>
+            </div>
+
+            <button class="btn-save" onclick="saveSettings(true)">Save Settings</button>
+
+            <button class="btn-open-folder" onclick="openGameFolder()" title="Open .minecraft Folder">
+                <svg viewBox="0 0 24 24">
+                    <path d="M10 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const getInvoke = () => (window.__TAURI__ && window.__TAURI__.core) 
+            ? window.__TAURI__.core.invoke 
+            : (window.__TAURI__ ? window.__TAURI__.invoke : null);
+
+        function switchTab(tabName, event) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+
+            if (tabName === 'play') {
+                document.getElementById('tab-play').classList.add('active');
+                if (event && event.target) event.target.classList.add('active');
+            } else if (tabName === 'settings') {
+                document.getElementById('tab-settings').classList.add('active');
+                if (event && event.target) event.target.classList.add('active');
+            }
+        }
+
+        function switchSettingsSection(secName, event) {
+            document.querySelectorAll('.settings-section').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.sub-btn').forEach(el => el.classList.remove('active'));
+
+            document.getElementById(`sec-${secName}`).classList.add('active');
+            if (event && event.target) event.target.classList.add('active');
+        }
+
+        async function openGameFolder() {
+            const invoke = getInvoke();
+            if (invoke) {
+                try {
+                    await invoke("open_minecraft_folder");
+                } catch (e) {
+                    console.error("Failed to open folder:", e);
+                }
+            }
+        }
+
+        function syncColorInput(source, val) {
+            const picker = document.getElementById("accentPicker");
+            const hex = document.getElementById("accentHex");
+
+            if (source === 'picker') {
+                hex.value = val;
+            } else {
+                if (/^#[0-9A-F]{6}$/i.test(val)) {
+                    picker.value = val;
+                }
+            }
+            applyTheme();
+        }
+
+        function syncButtonColor(source, val) {
+            const picker = document.getElementById("buttonPicker");
+            const hex = document.getElementById("buttonHex");
+
+            if (source === 'picker') {
+                hex.value = val;
+            } else {
+                if (/^#[0-9A-F]{6}$/i.test(val)) {
+                    picker.value = val;
+                }
+            }
+            applyTheme();
+        }
+
+        function applyTheme() {
+            const color = document.getElementById("accentHex").value || "#00b37e";
+            const btnColor = document.getElementById("buttonHex").value || "#202024";
+            const bgUrl = document.getElementById("bgImage").value.trim();
+
+            document.documentElement.style.setProperty('--accent-color', color);
+            document.documentElement.style.setProperty('--button-custom-bg', btnColor);
+
+            if (bgUrl) {
+                document.body.style.backgroundImage = `url('${bgUrl}')`;
+            } else {
+                document.body.style.backgroundImage = 'none';
+            }
+            saveSettings(false);
+        }
+
+        function syncRamInput(source, val) {
+            const range = document.getElementById("ramRange");
+            const number = document.getElementById("ramNumber");
+            
+            let parsed = parseInt(val) || 4096;
+            if (source === 'range') {
+                number.value = parsed;
+            } else {
+                if (parsed < 512) parsed = 512;
+                range.value = parsed > 16384 ? 16384 : parsed;
+                number.value = parsed;
+            }
+            saveSettings(false);
+        }
+
+        // Loader availability per game version, filled from official APIs.
+        // If a source can't be fetched (offline/blocked), we stay optimistic
+        // and let the backend validate authoritatively at launch time.
+        const loaderData = {
+            fabricLoaded: false,
+            quiltLoaded: false,
+            forgeLoaded: false,
+            neoforgeLoaded: false,
+            optifineLoaded: false,
+            fabricGames: new Set(),
+            quiltGames: new Set(),
+            forgeVersions: [],
+            neoforgeVersions: [],
+            optifineGames: new Set(),
+        };
+
+        const LITELOADER_VERSIONS = new Set([
+            "1.5.2", "1.6.2", "1.6.4", "1.7.2", "1.7.10",
+            "1.8.0", "1.8.9", "1.9.0", "1.9.4", "1.10", "1.10.2",
+            "1.11", "1.11.2", "1.12", "1.12.1", "1.12.2"
+        ]);
+
+        function parseGameMinor(game) {
+            const m = /^1\.(\d+)(?:\.(\d+))?/.exec(game || "");
+            return m ? { minor: parseInt(m[1], 10), patch: m[2] ? parseInt(m[2], 10) : 0 } : null;
+        }
+
+        function neoforgePrefixFor(game) {
+            const p = parseGameMinor(game);
+            return p ? `${p.minor}.${p.patch}` : null;
+        }
+
+        function isForgeAvailable(game) {
+            if (!loaderData.forgeLoaded) return true;
+            return loaderData.forgeVersions.some(v => v.startsWith(game + "-"));
+        }
+
+        function isNeoForgeAvailable(game) {
+            if (!loaderData.neoforgeLoaded) return true;
+            const prefix = neoforgePrefixFor(game);
+            if (!prefix) return false;
+            return loaderData.neoforgeVersions.some(v => v === prefix || v.startsWith(prefix + "."));
+        }
+
+        function isOptiFineAvailable(game) {
+            const p = parseGameMinor(game);
+            if (!p || p.minor < 13) return false; // standalone OptiFine: 1.13+ only
+            if (!loaderData.optifineLoaded) return true;
+            return loaderData.optifineGames.has(game);
+        }
+
+        function isLoaderAvailable(loader, game) {
+            switch (loader) {
+                case "vanilla": return true;
+                case "fabric": return !loaderData.fabricLoaded || loaderData.fabricGames.has(game);
+                case "quilt": return !loaderData.quiltLoaded || loaderData.quiltGames.has(game);
+                case "forge": return isForgeAvailable(game);
+                case "neoforge": return isNeoForgeAvailable(game);
+                case "liteloader": return LITELOADER_VERSIONS.has(game);
+                case "optifine": return isOptiFineAvailable(game);
+                case "forgeoptifine": return isForgeAvailable(game) && isOptiFineAvailable(game);
+                default: return loader === "vanilla";
+            }
+        }
+
+        const LOADER_SUFFIXES = ["-forgeoptifine", "-forge-optifine", "-neoforge", "-liteloader", "-optifine", "-fabric", "-quilt", "-forge"];
+
+        function updateLoaderOptions(preferredLoader) {
+            const versionSelect = document.getElementById("main-version");
+            const loaderSelect = document.getElementById("main-loader");
+            if (!versionSelect || !loaderSelect) return;
+
+            let game = versionSelect.value || "";
+            let migratedLoader = null;
+            // Version entries like "1.21.1-fabric" stay visible in the
+            // dropdown (users expect them); just derive the loader from
+            // the suffix for availability checks / the loader select.
+            // The backend strips the suffix at launch time.
+            for (const suf of LOADER_SUFFIXES) {
+                if (game.endsWith(suf)) {
+                    const bare = game.slice(0, -suf.length);
+                    const kind = suf === "-forge-optifine" ? "forgeoptifine" : suf.replace(/^-/, "");
+                    if (Array.from(versionSelect.options).some(o => o.value === bare)) {
+                        game = bare;
+                        migratedLoader = kind === "forgeoptifine" ? "forgeoptifine" : kind;
+                    }
+                    break;
+                }
+            }
+
+            let desired = preferredLoader || migratedLoader || loaderSelect.value || localStorage.getItem("launcher_loader") || "vanilla";
+            Array.from(loaderSelect.options).forEach(opt => {
+                const available = isLoaderAvailable(opt.value, game);
+                opt.disabled = !available;
+                opt.title = available ? "" : `${opt.textContent} is not available for ${game}`;
+            });
+            const desiredOpt = Array.from(loaderSelect.options).find(o => o.value === desired);
+            loaderSelect.value = (desiredOpt && !desiredOpt.disabled) ? desired : "vanilla";
+            localStorage.setItem("launcher_loader", loaderSelect.value);
+        }
+
+        async function loadMinecraftVersions(preferredVersion, preferredLoader) {
+            const cachedVersions = localStorage.getItem("mc_versions_cache");
+
+            if (cachedVersions) {
+                try {
+                    const parsed = JSON.parse(cachedVersions);
+                    // Keep cached "-fabric" entries visible; the loader
+                    // select is derived from the suffix at selection time.
+                    const cleaned = [];
+                    const seen = new Set();
+                    parsed.forEach(ver => {
+                        const id = ver.id;
+                        if (!seen.has(id)) {
+                            seen.add(id);
+                            const isFabric = id.endsWith("-fabric");
+                            cleaned.push({
+                                id: id,
+                                text: isFabric ? `${id.slice(0, -"-fabric".length)} (Fabric)` : (ver.text || `${id} (${ver.type || "release"})`),
+                                type: ver.type
+                            });
+                        }
+                    });
+                    populateVersionSelect(cleaned, preferredVersion, preferredLoader);
+                } catch (e) {}
+            }
+
+            const mojangPromise = fetch("https://launchermeta.mojang.com/mc/game/version_manifest.json").then(r => r.json());
+            const fabricPromise = fetch("https://meta.fabricmc.net/v2/versions/game").then(r => r.json());
+            const quiltPromise = fetch("https://meta.quiltmc.org/v3/versions/game").then(r => r.json());
+            const forgePromise = fetch("https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml").then(r => r.text());
+            const neoforgePromise = fetch("https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml").then(r => r.text());
+            const optifinePromise = fetch("https://optifine.net/downloads").then(r => r.text());
+
+            const results = await Promise.allSettled([mojangPromise, fabricPromise, quiltPromise, forgePromise, neoforgePromise, optifinePromise]);
+            const [mojangRes, fabricRes, quiltRes, forgeRes, neoforgeRes, optifineRes] = results;
+
+            if (fabricRes.status === "fulfilled" && Array.isArray(fabricRes.value)) {
+                loaderData.fabricGames = new Set(fabricRes.value.map(g => g.version));
+                loaderData.fabricLoaded = true;
+            }
+            if (quiltRes.status === "fulfilled" && Array.isArray(quiltRes.value)) {
+                loaderData.quiltGames = new Set(quiltRes.value.map(g => g.version));
+                loaderData.quiltLoaded = true;
+            }
+            const xmlVersions = (xml) => Array.from(xml.matchAll(/<version>([^<]+)<\/version>/g)).map(m => m[1].trim());
+            if (forgeRes.status === "fulfilled") {
+                loaderData.forgeVersions = xmlVersions(forgeRes.value);
+                loaderData.forgeLoaded = true;
+            }
+            if (neoforgeRes.status === "fulfilled") {
+                loaderData.neoforgeVersions = xmlVersions(neoforgeRes.value);
+                loaderData.neoforgeLoaded = true;
+            }
+            if (optifineRes.status === "fulfilled") {
+                const games = new Set();
+                for (const m of String(optifineRes.value).matchAll(/OptiFine_([0-9]+(?:\.[0-9]+)*)_/g)) {
+                    games.add(m[1]);
+                }
+                loaderData.optifineGames = games;
+                loaderData.optifineLoaded = true;
+            }
+
+            if (mojangRes.status === "fulfilled" && mojangRes.value && Array.isArray(mojangRes.value.versions)) {
+                const mojangData = mojangRes.value;
+                let allVersions = [];
+                const seen = new Set();
+                const pushVersion = (id, text, type) => {
+                    if (!seen.has(id)) { seen.add(id); allVersions.push({ id: id, text: text, type: type }); }
+                };
+                // Keep the fictional 26.3 snapshot pair from before, once.
+                pushVersion("26.3", "26.3 (snapshot)", "snapshot");
+                if (!loaderData.fabricLoaded || loaderData.fabricGames.has("26.3")) {
+                    pushVersion("26.3-fabric", "26.3 (Fabric - Snapshot)", "fabric");
+                }
+                mojangData.versions.forEach(ver => {
+                    pushVersion(ver.id, `${ver.id} (${ver.type})`, ver.type);
+                    // Restore the classic Fabric entries in the version
+                    // dropdown for every game version Fabric supports.
+                    if (loaderData.fabricGames.has(ver.id)) {
+                        pushVersion(`${ver.id}-fabric`, `${ver.id} (Fabric)`, "fabric");
+                    }
+                });
+                localStorage.setItem("mc_versions_cache", JSON.stringify(allVersions));
+                populateVersionSelect(allVersions, preferredVersion, preferredLoader);
+            } else {
+                console.error("Background version sync error: Mojang manifest unavailable");
+                updateLoaderOptions(preferredLoader);
+            }
+        }
+
+        function populateVersionSelect(versions, preferredVersion, preferredLoader) {
+            const versionSelect = document.getElementById("main-version");
+            const currentSelected = versionSelect.value;
+            
+            versionSelect.innerHTML = "";
+            versions.forEach(ver => {
+                const option = document.createElement("option");
+                option.value = ver.id;
+                option.textContent = ver.text;
+                versionSelect.appendChild(option);
+            });
+
+            if (preferredVersion && Array.from(versionSelect.options).some(o => o.value === preferredVersion)) {
+                versionSelect.value = preferredVersion;
+            } else if (currentSelected && Array.from(versionSelect.options).some(o => o.value === currentSelected)) {
+                versionSelect.value = currentSelected;
+            }
+            updateLoaderOptions(preferredLoader);
+        }
+
+        async function saveSettings(showAlert = false) {
+            const invoke = getInvoke();
+            if (!invoke) return;
+
+            const username = document.getElementById("username").value.trim() || "Player";
+            const ramMb = parseInt(document.getElementById("ramNumber").value) || 4096;
+            const ramGbValue = Math.max(1, Math.round(ramMb / 1024));
+            const version = document.getElementById("main-version").value;
+            const loaderEl = document.getElementById("main-loader");
+            const loader = loaderEl ? loaderEl.value : "vanilla";
+            const javaPath = document.getElementById("java-path").value.trim() || "java";
+            const accentColor = document.getElementById("accentHex").value || "#00b37e";
+            const buttonColor = document.getElementById("buttonHex").value || "#202024";
+            const bgImage = document.getElementById("bgImage").value.trim();
+
+            localStorage.setItem("launcher_accent", accentColor);
+            localStorage.setItem("launcher_button", buttonColor);
+            localStorage.setItem("launcher_bg", bgImage);
+            localStorage.setItem("launcher_loader", loader);
+
+            const gcEl = document.getElementById("gcType");
+            const gcType = gcEl ? gcEl.value : "G1GC";
+
+            const newSettings = {
+                username: username,
+                selectedVersion: version,
+                selected_version: version,
+                ramGb: ramGbValue,
+                ram_gb: ramGbValue,
+                ramMb: ramMb,
+                ram_mb: ramMb,
+                javaPath: javaPath,
+                java_path: javaPath,
+                loader: loader,
+                gcType: gcType,
+                gc_type: gcType,
+                accentColor: accentColor,
+                accent_color: accentColor,
+                buttonColor: buttonColor,
+                button_color: buttonColor,
+                bgImage: bgImage,
+                bg_image: bgImage
+            };
+
+            try {
+                await invoke("save_settings_cmd", { settings: newSettings });
+                if (showAlert) alert("Settings saved successfully!");
+            } catch (e) {
+                console.error("Save error:", e);
+                if (showAlert) alert("Save error: " + e);
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", async () => {
+            const savedAccent = localStorage.getItem("launcher_accent");
+            const savedButton = localStorage.getItem("launcher_button");
+            const savedBg = localStorage.getItem("launcher_bg");
+
+            if (savedAccent) {
+                document.getElementById("accentPicker").value = savedAccent;
+                document.getElementById("accentHex").value = savedAccent;
+            }
+            if (savedButton) {
+                document.getElementById("buttonPicker").value = savedButton;
+                document.getElementById("buttonHex").value = savedButton;
+            }
+            if (savedBg) {
+                document.getElementById("bgImage").value = savedBg;
+            }
+            applyTheme();
+
+            if (window.__TAURI__ && window.__TAURI__.event) {
+                window.__TAURI__.event.listen('launcher-progress', (event) => {
+                    const { percent, message } = event.payload;
+                    document.getElementById("progressBar").style.width = `${percent}%`;
+                    document.getElementById("progressPercent").textContent = `${percent}%`;
+                    document.getElementById("progressText").textContent = message;
+                });
+            }
+
+            const invoke = getInvoke();
+            if (invoke) {
+                try {
+                    const settings = await invoke("get_settings");
+                    if (settings) {
+                        document.getElementById("username").value = settings.username || settings.userName || "Player";
+                        
+                        const ramGb = settings.ramGb || settings.ram_gb || 4;
+                        const ramMb = ramGb * 1024;
+                        document.getElementById("ramRange").value = ramMb > 16384 ? 16384 : ramMb;
+                        document.getElementById("ramNumber").value = ramMb;
+
+                        document.getElementById("java-path").value = settings.javaPath || settings.java_path || "java";
+
+                        const savedVer = settings.selectedVersion || settings.selected_version || "1.21.1";
+                        const savedLoader = settings.loader || localStorage.getItem("launcher_loader") || undefined;
+                        await loadMinecraftVersions(savedVer, savedLoader);
+                    }
+                } catch (e) {
+                    console.error("Error loading settings:", e);
+                    await loadMinecraftVersions("1.21.1");
+                }
+            } else {
+                await loadMinecraftVersions("1.21.1");
+            }
+
+            document.getElementById("main-version").addEventListener("change", () => { updateLoaderOptions(); saveSettings(false); });
+            document.getElementById("main-loader").addEventListener("change", () => saveSettings(false));
+            document.getElementById("username").addEventListener("input", () => saveSettings(false));
+            document.getElementById("ramNumber").addEventListener("input", () => saveSettings(false));
+            document.getElementById("java-path").addEventListener("input", () => saveSettings(false));
+        });
+
+        async function launchGame() {
+            const playBtn = document.getElementById("playBtn");
+            const progressWrapper = document.getElementById("progressWrapper");
+            const progressBar = document.getElementById("progressBar");
+            const progressText = document.getElementById("progressText");
+            const progressPercent = document.getElementById("progressPercent");
+
+            playBtn.disabled = true;
+            playBtn.textContent = "LAUNCHING...";
+            
+            progressWrapper.classList.add("visible");
+            progressBar.style.width = "0%";
+            progressPercent.textContent = "0%";
+            progressText.textContent = "Preparing launch parameters...";
+            progressText.style.color = "var(--accent-color)";
+
+            await saveSettings(false);
+            const invoke = getInvoke();
+            if (!invoke) {
+                progressText.textContent = "Error: Tauri invoke not found!";
+                progressText.style.color = "#f75a68";
+                playBtn.disabled = false;
+                playBtn.textContent = "PLAY";
+                return;
+            }
+
+            const username = document.getElementById("username").value.trim() || "Player";
+            const ramMb = parseInt(document.getElementById("ramNumber").value) || 4096;
+            const ramGbValue = Math.max(1, Math.round(ramMb / 1024));
+            const version = document.getElementById("main-version").value;
+            const loaderEl = document.getElementById("main-loader");
+            const loader = loaderEl ? loaderEl.value : "vanilla";
+            const gcEl2 = document.getElementById("gcType");
+            const gcType = gcEl2 ? gcEl2.value : "G1GC";
+
+            try {
+                await invoke("launch_minecraft", {
+                    username: username,
+                    ramGb: ramGbValue,
+                    version: version,
+                    loader: loader,
+                    gcType: gcType
+                });
+            } catch (e) {
+                console.error("Launch error:", e);
+                progressText.textContent = "Error: " + e;
+                progressText.style.color = "#f75a68";
+            } finally {
+                playBtn.disabled = false;
+                playBtn.textContent = "PLAY";
+            }
+        }
+    </script>
+</body>
+</html>

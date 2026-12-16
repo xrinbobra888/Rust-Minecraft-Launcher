@@ -1,0 +1,162 @@
+END USER LICENSE AGREEMENT (EULA / TERMS OF USE) FOR "VOID LAUNCHER"
+
+IMPORTANT NOTICE: Void Launcher is an unofficial, fan-made launcher tool. It is NOT affiliated with, endorsed by, sponsored by, or connected in any way to Mojang Studios, Microsoft, Nintendo, or any other game publisher. "Minecraft" is a trademark of Mojang AB. All game files are downloaded from Mojang's official servers and remain the property of their respective owners. You must own a valid license for any game you run through this launcher.
+
+1. General Provisions
+This End User License Agreement (hereinafter referred to as the "Agreement") governs the relationship between the developer of the "Void Launcher" software (hereinafter referred to as the "Author") and any individual who downloads, installs, launches, or otherwise uses the software (hereinafter referred to as the "User").
+
+2. Acceptance of Terms
+Downloading, installing, running, or any other use of Void Launcher constitutes the User's full and unconditional acceptance of all terms of this Agreement. If the User does not agree with any provision, they must immediately cease using the software and delete all files associated with it from their device.
+
+3. Grant of License
+The Author grants the User a free, non-exclusive, non-transferable, and revocable license to use Void Launcher strictly for personal, non-commercial purposes under the conditions set forth in this document.
+
+4. Provision "AS IS"
+The software is provided strictly on an "AS IS" and "AS AVAILABLE" basis, with all faults and defects. The Author makes no express or implied warranties regarding uninterrupted, error-free, or secure operation.
+
+5. Complete Disclaimer of Liability for User's Device
+The Author bears zero responsibility for any malfunctions, hardware failures, crashes, Blue Screens of Death (BSOD), kernel panics, operating system corruption, or software damage occurring on the User's PC or device as a result of downloading, installing, or running Void Launcher.
+
+6. Assumption of Risk by the User
+All risks associated with software quality, performance, system stability, and consequences of execution on specific hardware rest exclusively with the User. "You downloaded and launched it — everything that happens next is your problem" is the foundational principle of this Agreement.
+
+7. Exclusion of Damages
+Under no circumstances shall the Author be liable for any direct, indirect, incidental, special, punitive, or consequential damages (including loss of profits, saved game worlds, accounts, personal files, or time), even if the Author has been advised of the possibility of such damages.
+
+8. Unofficial Download Sources
+The Author is not responsible for copies of Void Launcher downloaded from third-party websites, forums, unofficial repositories, file-sharing networks, or received from third parties, nor for any malware, trojans, or modifications injected into such copies.
+
+9. Third-Party Software and Modifications
+Void Launcher may interact with third-party libraries, mods, shaders, resource packs, plugins, or game clients. The Author does not control their code and assumes no responsibility for their functionality, safety, or compatibility with the User's system.
+
+10. User Accounts and Credentials
+The User is solely responsible for safeguarding their login credentials, access tokens, session IDs, and passwords entered or stored while using the launcher. The Author bears no liability for account bans, suspensions, hijacking, or loss of access.
+
+11. Compliance with Intellectual Property Laws
+Void Launcher is solely a launch and configuration management tool. The User is independently responsible for ensuring they hold valid licenses and legal rights to run games, mods, and other content launched through the software.
+
+12. Allocation of System Resources
+The User independently configures RAM allocation limits, JVM arguments, GPU settings, and launch flags. The Author is not responsible for hardware overheating, thermal throttling, system freezes, or component degradation resulting from improper configuration by the User.
+
+13. Conflicts with Antivirus and Security Software
+The User acknowledges that antivirus software, Windows Defender, SmartScreen, or OS security mechanisms may flag or block Void Launcher executables as false positives. Any actions taken to add exclusions or disable security features are performed strictly at the User's own risk.
+
+14. No Obligation for Support or Maintenance
+The Author is under no obligation to provide technical support, troubleshooting, bug fixes, or updates for Void Launcher. Any assistance provided is purely voluntary and at the Author's sole discretion.
+
+15. Prohibition of Malicious Modification
+The User may not modify, reverse-engineer, decompile, or repackage the launcher's source or executable code for the purpose of removing Author attribution or embedding malicious payloads to redistribute under the Void Launcher name.
+
+16. Local Storage of Technical Data
+Void Launcher may locally store crash logs, configuration files, cache, and profile settings on the User's storage drive. The User is solely responsible for managing, backing up, or deleting these local files.
+
+17. Modification and Discontinuation of the Software
+The Author reserves the right at any time, without prior notice, to alter features, remove functionality, or permanently discontinue the development and distribution of Void Launcher.
+
+18. Automatic Termination upon Breach
+In the event the User breaches any clause of this Agreement, the license and right to use Void Launcher terminate automatically without notice, and the User must destroy all copies of the software.
+
+19. Amendments to the Agreement
+The Author reserves the unilateral right to modify or update the text of this Agreement at any time. The updated version takes effect immediately upon publication alongside the software or in the Author's official repository.
+
+20. No Warranty of Compatibility
+The Author does not guarantee that Void Launcher will function properly on any specific operating system version (including Windows, Linux, or macOS), CPU architecture, GPU driver version, or Java runtime environment.
+
+21. Data Loss and File Corruption
+The User acknowledges that improper shutdowns, bugs, or misconfigured directory paths within the launcher may result in the deletion or overwriting of game directories, saves, screenshots, or system files, for which the Author holds no liability.
+
+22. Network and Connectivity Issues
+Void Launcher requires network access to download assets, libraries, or updates. The Author is not responsible for failed downloads, corrupted packets, ISP restrictions, proxy failures, or excessive bandwidth consumption.
+
+23. Third-Party APIs and Services
+The launcher may connect to external APIs, authentication servers, or content delivery networks (CDNs). The Author is not responsible for downtime, rate limits, policy changes, or data handling practices of those external services.
+
+24. Beta and Experimental Features
+Void Launcher may include experimental, unfinished, or unstable features. Using such features carries a heightened risk of crashes and data loss, accepted entirely by the User.
+
+25. No Indemnification by Author
+The Author shall not indemnify, defend, or reimburse the User for any repair costs, data recovery services, legal fees, or hardware replacements resulting from the use of Void Launcher.
+
+26. User Indemnification
+The User agrees to indemnify and hold harmless the Author from any claims, disputes, damages, or expenses arising out of the User's misuse of Void Launcher or violation of third-party terms of service.
+
+27. Compliance with Game Server Rules
+When using Void Launcher to connect to multiplayer servers, the User is solely responsible for complying with each server's rules. The Author is not liable for server kicks, IP bans, or anti-cheat penalties.
+
+28. Absence of Financial Liability
+Because Void Launcher is distributed free of charge, the Author's maximum aggregate financial liability to the User under any legal theory is strictly zero (0.00).
+
+29. Power Outages and Hardware Interruptions
+The Author is not responsible for file corruption or hardware issues caused by sudden power loss, battery drain, or forced system restarts while Void Launcher is running or writing data to disk.
+
+30. Custom Launch Flags and Scripts
+If the User inputs custom command-line arguments, shell scripts, or pre-launch commands, the User bears full responsibility for the execution and system-level consequences of those commands.
+
+31. Overclocked or Modified Hardware
+The Author disclaims all responsibility for crashes, artifacts, or permanent damage occurring on devices running overclocked CPUs/GPUs, undervolted components, custom kernels, or modified OS builds.
+
+32. Storage Space and Disk Wear
+Downloading multiple game versions, mods, and logs consumes storage space and causes read/write cycles on SSDs/HDDs. The Author is not responsible for full disks or storage drive wear.
+
+33. User's Legal Capacity
+By accepting this Agreement, the User confirms they have the legal capacity to enter into this Agreement or have obtained consent from a parent or legal guardian.
+
+34. Export Controls and Local Laws
+The User agrees to comply with all applicable local, national, and international laws regarding software usage and online conduct in their jurisdiction.
+
+35. No Partnership or Agency
+Nothing in this Agreement creates any partnership, joint venture, employment, or agency relationship between the Author and the User.
+
+36. Open-Source Components
+Void Launcher may incorporate third-party open-source libraries governed by their respective licenses. Those licenses apply solely to their respective components and do not impose additional obligations on the Author.
+
+37. Feedback and Suggestions
+Any bug reports, ideas, or feedback submitted by the User to the Author may be used freely by the Author without compensation, credit, or obligation to the User.
+
+38. No Guarantee of Security
+While reasonable efforts may be made during development, the Author does not warrant that Void Launcher is free from vulnerabilities, exploits, or security flaws.
+
+39. Backup Responsibility
+The User is strictly advised to maintain regular external backups of all important personal data, worlds, and configurations prior to installing or updating Void Launcher.
+
+40. Third-Party Links
+Any external links displayed within Void Launcher or its documentation are provided for convenience only. The Author does not endorse and is not responsible for the content of external websites.
+
+41. Visual and UI Artifacts
+The Author is not liable for display scaling issues, window rendering glitches, transparent/blur composition bugs, or visual artifacts across different monitors, refresh rates, or window managers.
+
+42. Background Processes
+The User is responsible for monitoring running background processes (such as Java instances) initiated by Void Launcher and terminating them if they consume excessive CPU or memory.
+
+43. No Waiver of Rights
+Failure by the Author to enforce any provision of this Agreement shall not be construed as a waiver of the right to enforce that or any other provision in the future.
+
+44. Survival of Clauses
+All provisions relating to disclaimers of warranty, limitation of liability, intellectual property, and indemnification shall survive the termination of this Agreement and the uninstallation of Void Launcher.
+
+45. Entire Agreement
+This document constitutes the entire Agreement between the User and the Author regarding Void Launcher and supersedes all prior verbal or written communications.
+
+46. Force Majeure
+The Author shall not be held responsible for any failure or delay in performance or availability caused by events beyond reasonable control, including internet outages, hosting failures, or natural disasters.
+
+47. No Implied Endorsement
+Void Launcher is an independent project and is not affiliated with, endorsed by, or sponsored by Mojang Studios, Microsoft Corporation, or any other game publisher.
+
+48. Assignment
+The User may not assign or transfer their rights or obligations under this Agreement to any third party. The Author may freely transfer or assign their rights without restriction.
+
+49. Language of the Agreement
+This Agreement is drafted in English. In the event of any translation into other languages, the English text shall prevail in case of discrepancies.
+
+50. Severability
+If any court or competent authority finds any clause of this Agreement invalid or unenforceable, that clause shall be enforced to the maximum extent permissible, and all remaining clauses shall remain in full force and effect.
+
+51. Final Acknowledgment
+By clicking "Accept", launching, or continuing to use Void Launcher, the User explicitly confirms that they have read all 51 clauses, understand that the Author has zero responsibility for their computer or data, and accept all risks entirely on their own.
+
+52. Spontaneous Combustion and BIOS Erasure
+In the catastrophic event that the User's computer spontaneously combusts, explodes, melts into slag, or inexplicably wipes its own BIOS/UEFI firmware during or after launching Void Launcher, the User acknowledges that this is strictly a personal skill issue and in no way the Author's problem. The Author recommends keeping a fire extinguisher nearby and accepts zero liability for charred hardware or bricked motherboards.
+
+53. Age Requirement (Minimum Age of 13)
+Void Launcher is intended solely for users who are at least 13 years of age (or the minimum age of digital consent in their country of residence). By using Void Launcher, the User represents and warrants that they are 13 years old or older. If the User is under 13, they are strictly prohibited from downloading, installing, or using this software without the explicit supervision and consent of a parent or legal guardian.

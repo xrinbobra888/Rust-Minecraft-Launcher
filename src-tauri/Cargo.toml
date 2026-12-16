@@ -1,0 +1,43 @@
+[package]
+name = "void-launcher"
+version = "0.0.1"
+description = "Where you and your minecraft are falling."
+authors = ["l0pol", "ne0nz"]
+license-file = "LICENSE"
+repository = ""
+edition = "2024"
+rust-version = "1.90"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.7.3", features = [] }
+
+[dependencies]
+serde_json = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+tauri = { version = "2", features = [] }
+dirs = "5.0"
+zip = "0.6"
+uuid = { version = "1.0", features = ["v3", "v4", "v5"] }
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", features = ["json"] }
+flate2 = "1.1.10"
+# SHA-1 verification of Mojang Java-runtime files (piston-data objects
+# are content-addressed; the runtime manifest carries their hashes).
+sha1 = "0.10"
+tar = "0.4.46"
+eframe = { version = "0.29", default-features = false, features = ["glow", "default_fonts"] }
+egui = "0.29"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+base64 = "0.22"
+rfd = "0.15"
+# Faker-style data generation (`fake::faker::internet::en::Username`,
+# name/lorem fakers) used to build random Minecraft usernames; candidates
+# are then checked against the Mojang API (see src/username_gen.rs).
+fake = "2"

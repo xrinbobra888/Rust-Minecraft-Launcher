@@ -1,0 +1,6 @@
+target
+.vscode
+logs
+node_modules
+*.log
+level.dat
